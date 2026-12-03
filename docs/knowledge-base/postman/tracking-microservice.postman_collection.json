@@ -1,0 +1,1425 @@
+{
+  "info": {
+    "name": "tracking-microservice (Pratham / Shiksha)",
+    "description": "Generated from tekdi/tracking-microservice@8a4d7d3 (branch main) on 2026-12-03.\n\nbaseUrl points at the service directly (port 3000). Through shiksha-middleware, use the front door's host with the same /v1/tracking paths and a Bearer token. Set variables locally; never commit tokens. No request or response examples are included. Do not point baseUrl at production.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000/v1/tracking",
+      "description": "Service base URL including the global prefix"
+    },
+    {
+      "key": "accessToken",
+      "value": "",
+      "description": "Keycloak access token — needed only through the front door; set locally, never commit"
+    },
+    {
+      "key": "tenantId",
+      "value": "",
+      "description": "Tenant (program) UUID"
+    }
+  ],
+  "item": [
+    {
+      "name": "app",
+      "item": [
+        {
+          "name": "GET /v1/tracking",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [],
+              "variable": []
+            },
+            "description": "Handler: AppController.getHello() — src/app.controller.ts:8\nVia front door: no (internal only). Program header: not required.\nNo example payload is included; take payloads from code or approved samples. Response needs verification."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "ai-assessment",
+      "item": [
+        {
+          "name": "GET /v1/tracking/ai-assessment/read/:aiAssessmentId",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/ai-assessment/read/:aiAssessmentId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ai-assessment",
+                "read",
+                ":aiAssessmentId"
+              ],
+              "variable": [
+                {
+                  "key": "aiAssessmentId",
+                  "value": "",
+                  "description": "Required path parameter"
+                }
+              ]
+            },
+            "description": "Handler: AiAssessmentController.getAiAssessmentDetails() — src/modules/ai_assessment/ai_assessment.controller.ts:30\nVia front door: no (internal only). Program header: not required.\nNo example payload is included; take payloads from code or approved samples. Response needs verification."
+          },
+          "response": []
+        },
+        {
+          "name": "POST /v1/tracking/ai-assessment/create",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/ai-assessment/create",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ai-assessment",
+                "create"
+              ],
+              "variable": []
+            },
+            "description": "Handler: AiAssessmentController.createAiAssessment() — src/modules/ai_assessment/ai_assessment.controller.ts:47\nVia front door: no (internal only). Program header: not required.\nNo example payload is included; take payloads from code or approved samples. Response needs verification.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /v1/tracking/ai-assessment/search",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/ai-assessment/search",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ai-assessment",
+                "search"
+              ],
+              "variable": []
+            },
+            "description": "Handler: AiAssessmentController.searchAiAssessment() — src/modules/ai_assessment/ai_assessment.controller.ts:67\nVia front door: no (internal only). Program header: not required.\nNo example payload is included; take payloads from code or approved samples. Response needs verification.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PATCH /v1/tracking/ai-assessment/update-status/:questionSetId",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/ai-assessment/update-status/:questionSetId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ai-assessment",
+                "update-status",
+                ":questionSetId"
+              ],
+              "variable": [
+                {
+                  "key": "questionSetId",
+                  "value": "",
+                  "description": "Required path parameter"
+                }
+              ]
+            },
+            "description": "Handler: AiAssessmentController.updateStatus() — src/modules/ai_assessment/ai_assessment.controller.ts:127\nVia front door: no (internal only). Program header: not required.\nNo example payload is included; take payloads from code or approved samples. Response needs verification.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /v1/tracking/ai-assessment/update_question_set",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/ai-assessment/update_question_set",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ai-assessment",
+                "update_question_set"
+              ],
+              "variable": []
+            },
+            "description": "Handler: AiAssessmentController.updateQuestionSet() — src/modules/ai_assessment/ai_assessment.controller.ts:145\nVia front door: no (internal only). Program header: not required.\nNo example payload is included; take payloads from code or approved samples. Response needs verification.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "answer-sheets",
+      "item": [
+        {
+          "name": "GET /v1/tracking/answer-sheet-submissions/read/:answerSheetSubmissionId",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/answer-sheet-submissions/read/:answerSheetSubmissionId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "answer-sheet-submissions",
+                "read",
+                ":answerSheetSubmissionId"
+              ],
+              "variable": [
+                {
+                  "key": "answerSheetSubmissionId",
+                  "value": "",
+                  "description": "Required path parameter"
+                }
+              ]
+            },
+            "description": "Handler: AnswerSheetSubmissionsController.getAnswerSheetSubmissionDetails() — src/modules/answer_sheet_submissions/answer_sheet_submissions.controller.ts:32\nVia front door: no (internal only). Program header: not required.\nNo example payload is included; take payloads from code or approved samples. Response needs verification."
+          },
+          "response": []
+        },
+        {
+          "name": "POST /v1/tracking/answer-sheet-submissions/create",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/answer-sheet-submissions/create",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "answer-sheet-submissions",
+                "create"
+              ],
+              "variable": []
+            },
+            "description": "Handler: AnswerSheetSubmissionsController.createAnswerSheetSubmission() — src/modules/answer_sheet_submissions/answer_sheet_submissions.controller.ts:51\nVia front door: no (internal only). Program header: not required.\nNo example payload is included; take payloads from code or approved samples. Response needs verification.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /v1/tracking/answer-sheet-submissions/search",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/answer-sheet-submissions/search",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "answer-sheet-submissions",
+                "search"
+              ],
+              "variable": []
+            },
+            "description": "Handler: AnswerSheetSubmissionsController.searchAnswerSheetSubmission() — src/modules/answer_sheet_submissions/answer_sheet_submissions.controller.ts:71\nVia front door: no (internal only). Program header: not required.\nNo example payload is included; take payloads from code or approved samples. Response needs verification.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PATCH /v1/tracking/answer-sheet-submissions/update-status/:Id",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/answer-sheet-submissions/update-status/:Id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "answer-sheet-submissions",
+                "update-status",
+                ":Id"
+              ],
+              "variable": [
+                {
+                  "key": "Id",
+                  "value": "",
+                  "description": "Required path parameter"
+                }
+              ]
+            },
+            "description": "Handler: AnswerSheetSubmissionsController.updateStatus() — src/modules/answer_sheet_submissions/answer_sheet_submissions.controller.ts:84\nVia front door: no (internal only). Program header: not required.\nNo example payload is included; take payloads from code or approved samples. Response needs verification.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "certificate",
+      "item": [
+        {
+          "name": "POST /v1/tracking/certificate/generateDid",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/certificate/generateDid",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "certificate",
+                "generateDid"
+              ],
+              "variable": []
+            },
+            "description": "Handler: CertificateController.generateDid() — src/modules/certificate/certificate.contoller.ts:25\nVia front door: no (internal only). Program header: not required.\nNo example payload is included; take payloads from code or approved samples. Response needs verification.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /v1/tracking/certificate/schema",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/certificate/schema",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "certificate",
+                "schema"
+              ],
+              "variable": []
+            },
+            "description": "Handler: CertificateController.createCredentialSchema() — src/modules/certificate/certificate.contoller.ts:39\nVia front door: no (internal only). Program header: not required.\nNo example payload is included; take payloads from code or approved samples. Response needs verification.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /v1/tracking/certificate/template",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/certificate/template",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "certificate",
+                "template"
+              ],
+              "variable": []
+            },
+            "description": "Handler: CertificateController.createTemplate() — src/modules/certificate/certificate.contoller.ts:53\nVia front door: no (internal only). Program header: not required.\nNo example payload is included; take payloads from code or approved samples. Response needs verification.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /v1/tracking/certificate/issue",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/certificate/issue",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "certificate",
+                "issue"
+              ],
+              "variable": []
+            },
+            "description": "Handler: CertificateController.issueCertificate() — src/modules/certificate/certificate.contoller.ts:70\nVia front door: no (internal only). Program header: not required.\nNo example payload is included; take payloads from code or approved samples. Response needs verification.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /v1/tracking/certificate/render",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/certificate/render",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "certificate",
+                "render"
+              ],
+              "variable": []
+            },
+            "description": "Handler: CertificateController.renderCertificate() — src/modules/certificate/certificate.contoller.ts:86\nVia front door: no (internal only). Program header: not required.\nNo example payload is included; take payloads from code or approved samples. Response needs verification.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /v1/tracking/certificate/render-PDF",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/certificate/render-PDF",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "certificate",
+                "render-PDF"
+              ],
+              "variable": []
+            },
+            "description": "Handler: CertificateController.renderCertificatePDFFromHTML() — src/modules/certificate/certificate.contoller.ts:101\nVia front door: no (internal only). Program header: not required.\nNo example payload is included; take payloads from code or approved samples. Response needs verification.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "telemetry",
+      "item": [
+        {
+          "name": "POST /v1/tracking/telemetry",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/telemetry",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "telemetry"
+              ],
+              "variable": []
+            },
+            "description": "Handler: TelemetryController.addEventLog() — src/modules/telemtry/telemetry.controller.ts:15\nVia front door: no (internal only). Program header: not required.\nNo example payload is included; take payloads from code or approved samples. Response needs verification.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "assessment-tracking",
+      "item": [
+        {
+          "name": "GET /v1/tracking/assessment/read/:assessmentTrackingId",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}",
+                "type": "text",
+                "description": "Required by shiksha-middleware; not checked by this service"
+              },
+              {
+                "key": "tenantid",
+                "value": "{{tenantId}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/assessment/read/:assessmentTrackingId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "assessment",
+                "read",
+                ":assessmentTrackingId"
+              ],
+              "variable": [
+                {
+                  "key": "assessmentTrackingId",
+                  "value": "",
+                  "description": "Required path parameter"
+                }
+              ]
+            },
+            "description": "Handler: TrackingAssessmentController.getAssessmentTrackingDetails() — src/modules/tracking_assessment/tracking_assessment.controller.ts:46\nVia front door: yes. Program header: required.\nNo example payload is included; take payloads from code or approved samples. Response needs verification."
+          },
+          "response": []
+        },
+        {
+          "name": "POST /v1/tracking/assessment/create",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}",
+                "type": "text",
+                "description": "Required by shiksha-middleware; not checked by this service"
+              },
+              {
+                "key": "tenantid",
+                "value": "{{tenantId}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/assessment/create",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "assessment",
+                "create"
+              ],
+              "variable": []
+            },
+            "description": "Handler: TrackingAssessmentController.createAssessmentTracking() — src/modules/tracking_assessment/tracking_assessment.controller.ts:66\nVia front door: yes. Program header: required.\nNo example payload is included; take payloads from code or approved samples. Response needs verification.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /v1/tracking/assessment/search",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}",
+                "type": "text",
+                "description": "Required by shiksha-middleware; not checked by this service"
+              },
+              {
+                "key": "tenantid",
+                "value": "{{tenantId}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/assessment/search",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "assessment",
+                "search"
+              ],
+              "variable": []
+            },
+            "description": "Handler: TrackingAssessmentController.searchAssessmentTracking() — src/modules/tracking_assessment/tracking_assessment.controller.ts:88\nVia front door: yes. Program header: required.\nNo example payload is included; take payloads from code or approved samples. Response needs verification.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /v1/tracking/assessment/search/status",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}",
+                "type": "text",
+                "description": "Required by shiksha-middleware; not checked by this service"
+              },
+              {
+                "key": "tenantid",
+                "value": "{{tenantId}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/assessment/search/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "assessment",
+                "search",
+                "status"
+              ],
+              "variable": []
+            },
+            "description": "Handler: TrackingAssessmentController.searchStatusAssessmentTracking() — src/modules/tracking_assessment/tracking_assessment.controller.ts:103\nVia front door: yes. Program header: required.\nNo example payload is included; take payloads from code or approved samples. Response needs verification.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /v1/tracking/assessment/list",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}",
+                "type": "text",
+                "description": "Required by shiksha-middleware; not checked by this service"
+              },
+              {
+                "key": "tenantid",
+                "value": "{{tenantId}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/assessment/list",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "assessment",
+                "list"
+              ],
+              "variable": []
+            },
+            "description": "Handler: TrackingAssessmentController.searchAssessmentRecords() — src/modules/tracking_assessment/tracking_assessment.controller.ts:118\nVia front door: yes. Program header: required.\nNo example payload is included; take payloads from code or approved samples. Response needs verification.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE /v1/tracking/assessment/delete/:assessmentTrackingId",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}",
+                "type": "text",
+                "description": "Required by shiksha-middleware; not checked by this service"
+              },
+              {
+                "key": "tenantid",
+                "value": "{{tenantId}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/assessment/delete/:assessmentTrackingId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "assessment",
+                "delete",
+                ":assessmentTrackingId"
+              ],
+              "variable": [
+                {
+                  "key": "assessmentTrackingId",
+                  "value": "",
+                  "description": "Required path parameter"
+                }
+              ]
+            },
+            "description": "Handler: TrackingAssessmentController.deleteAssessmentTracking() — src/modules/tracking_assessment/tracking_assessment.controller.ts:139\nVia front door: yes. Program header: required.\nNo example payload is included; take payloads from code or approved samples. Response needs verification."
+          },
+          "response": []
+        },
+        {
+          "name": "POST /v1/tracking/assessment/offline-assessment-status",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "tenantid",
+                "value": "{{tenantId}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/assessment/offline-assessment-status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "assessment",
+                "offline-assessment-status"
+              ],
+              "variable": []
+            },
+            "description": "Handler: TrackingAssessmentController.offlineAssessmentCheck() — src/modules/tracking_assessment/tracking_assessment.controller.ts:158\nVia front door: no (internal only). Program header: required.\nNo example payload is included; take payloads from code or approved samples. Response needs verification.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /v1/tracking/assessment/update/:assessmentTrackingId",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "tenantid",
+                "value": "{{tenantId}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/assessment/update/:assessmentTrackingId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "assessment",
+                "update",
+                ":assessmentTrackingId"
+              ],
+              "variable": [
+                {
+                  "key": "assessmentTrackingId",
+                  "value": "",
+                  "description": "Required path parameter"
+                }
+              ]
+            },
+            "description": "Handler: TrackingAssessmentController.updateAssessmentTracking() — src/modules/tracking_assessment/tracking_assessment.controller.ts:175\nVia front door: no (internal only). Program header: required.\nNo example payload is included; take payloads from code or approved samples. Response needs verification.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "content-tracking",
+      "item": [
+        {
+          "name": "GET /v1/tracking/content/read/:contentTrackingId",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}",
+                "type": "text",
+                "description": "Required by shiksha-middleware; not checked by this service"
+              },
+              {
+                "key": "tenantid",
+                "value": "{{tenantId}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/content/read/:contentTrackingId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "content",
+                "read",
+                ":contentTrackingId"
+              ],
+              "variable": [
+                {
+                  "key": "contentTrackingId",
+                  "value": "",
+                  "description": "Required path parameter"
+                }
+              ]
+            },
+            "description": "Handler: TrackingContentController.getContentTrackingDetails() — src/modules/tracking_content/tracking_content.controller.ts:43\nVia front door: yes. Program header: required.\nNo example payload is included; take payloads from code or approved samples. Response needs verification."
+          },
+          "response": []
+        },
+        {
+          "name": "POST /v1/tracking/content/create",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}",
+                "type": "text",
+                "description": "Required by shiksha-middleware; not checked by this service"
+              },
+              {
+                "key": "tenantid",
+                "value": "{{tenantId}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/content/create",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "content",
+                "create"
+              ],
+              "variable": []
+            },
+            "description": "Handler: TrackingContentController.createContentTracking() — src/modules/tracking_content/tracking_content.controller.ts:63\nVia front door: yes. Program header: required.\nNo example payload is included; take payloads from code or approved samples. Response needs verification.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /v1/tracking/content/search",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}",
+                "type": "text",
+                "description": "Required by shiksha-middleware; not checked by this service"
+              },
+              {
+                "key": "tenantid",
+                "value": "{{tenantId}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/content/search",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "content",
+                "search"
+              ],
+              "variable": []
+            },
+            "description": "Handler: TrackingContentController.searchContentTracking() — src/modules/tracking_content/tracking_content.controller.ts:85\nVia front door: yes. Program header: required.\nNo example payload is included; take payloads from code or approved samples. Response needs verification.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /v1/tracking/content/search/status",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}",
+                "type": "text",
+                "description": "Required by shiksha-middleware; not checked by this service"
+              },
+              {
+                "key": "tenantid",
+                "value": "{{tenantId}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/content/search/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "content",
+                "search",
+                "status"
+              ],
+              "variable": []
+            },
+            "description": "Handler: TrackingContentController.searchStatusContentTracking() — src/modules/tracking_content/tracking_content.controller.ts:100\nVia front door: yes. Program header: required.\nNo example payload is included; take payloads from code or approved samples. Response needs verification.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /v1/tracking/content/course/status",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}",
+                "type": "text",
+                "description": "Required by shiksha-middleware; not checked by this service"
+              },
+              {
+                "key": "tenantid",
+                "value": "{{tenantId}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/content/course/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "content",
+                "course",
+                "status"
+              ],
+              "variable": []
+            },
+            "description": "Handler: TrackingContentController.searchStatusCourseTracking() — src/modules/tracking_content/tracking_content.controller.ts:115\nVia front door: yes. Program header: required.\nNo example payload is included; take payloads from code or approved samples. Response needs verification.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /v1/tracking/content/unit/status",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}",
+                "type": "text",
+                "description": "Required by shiksha-middleware; not checked by this service"
+              },
+              {
+                "key": "tenantid",
+                "value": "{{tenantId}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/content/unit/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "content",
+                "unit",
+                "status"
+              ],
+              "variable": []
+            },
+            "description": "Handler: TrackingContentController.searchStatusUnitTracking() — src/modules/tracking_content/tracking_content.controller.ts:130\nVia front door: yes. Program header: required.\nNo example payload is included; take payloads from code or approved samples. Response needs verification.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /v1/tracking/content/list",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}",
+                "type": "text",
+                "description": "Required by shiksha-middleware; not checked by this service"
+              },
+              {
+                "key": "tenantid",
+                "value": "{{tenantId}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/content/list",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "content",
+                "list"
+              ],
+              "variable": []
+            },
+            "description": "Handler: TrackingContentController.searchContentRecords() — src/modules/tracking_content/tracking_content.controller.ts:145\nVia front door: yes. Program header: required.\nNo example payload is included; take payloads from code or approved samples. Response needs verification.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE /v1/tracking/content/delete/:contentTrackingId",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}",
+                "type": "text",
+                "description": "Required by shiksha-middleware; not checked by this service"
+              },
+              {
+                "key": "tenantid",
+                "value": "{{tenantId}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/content/delete/:contentTrackingId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "content",
+                "delete",
+                ":contentTrackingId"
+              ],
+              "variable": [
+                {
+                  "key": "contentTrackingId",
+                  "value": "",
+                  "description": "Required path parameter"
+                }
+              ]
+            },
+            "description": "Handler: TrackingContentController.deleteContentTracking() — src/modules/tracking_content/tracking_content.controller.ts:164\nVia front door: yes. Program header: required.\nNo example payload is included; take payloads from code or approved samples. Response needs verification."
+          },
+          "response": []
+        },
+        {
+          "name": "POST /v1/tracking/content/course/inprogress",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}",
+                "type": "text",
+                "description": "Required by shiksha-middleware; not checked by this service"
+              },
+              {
+                "key": "tenantid",
+                "value": "{{tenantId}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/content/course/inprogress",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "content",
+                "course",
+                "inprogress"
+              ],
+              "variable": []
+            },
+            "description": "Handler: TrackingContentController.courseInProgress() — src/modules/tracking_content/tracking_content.controller.ts:183\nVia front door: yes. Program header: required.\nNo example payload is included; take payloads from code or approved samples. Response needs verification.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "course-enrolment",
+      "item": [
+        {
+          "name": "POST /v1/tracking/user_certificate/status/create",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "tenantid",
+                "value": "{{tenantId}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/user_certificate/status/create",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "user_certificate",
+                "status",
+                "create"
+              ],
+              "variable": []
+            },
+            "description": "Handler: UserCertificateController.enrollUserForCourse() — src/modules/user_certificate/user_certificate.contoller.ts:20\nVia front door: no (internal only). Program header: required.\nNo example payload is included; take payloads from code or approved samples. Response needs verification.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /v1/tracking/user_certificate/status/update",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "tenantid",
+                "value": "{{tenantId}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/user_certificate/status/update",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "user_certificate",
+                "status",
+                "update"
+              ],
+              "variable": []
+            },
+            "description": "Handler: UserCertificateController.updateUserStatusForCourse() — src/modules/user_certificate/user_certificate.contoller.ts:35\nVia front door: no (internal only). Program header: required.\nNo example payload is included; take payloads from code or approved samples. Response needs verification.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /v1/tracking/user_certificate/status/get",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "tenantid",
+                "value": "{{tenantId}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/user_certificate/status/get",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "user_certificate",
+                "status",
+                "get"
+              ],
+              "variable": []
+            },
+            "description": "Handler: UserCertificateController.fetchUserStatusForCourse() — src/modules/user_certificate/user_certificate.contoller.ts:52\nVia front door: no (internal only). Program header: required.\nNo example payload is included; take payloads from code or approved samples. Response needs verification.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /v1/tracking/user_certificate/status/search",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "tenantid",
+                "value": "{{tenantId}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/user_certificate/status/search",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "user_certificate",
+                "status",
+                "search"
+              ],
+              "variable": []
+            },
+            "description": "Handler: UserCertificateController.searchUsersCourses() — src/modules/user_certificate/user_certificate.contoller.ts:70\nVia front door: no (internal only). Program header: required.\nNo example payload is included; take payloads from code or approved samples. Response needs verification.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /v1/tracking/user_certificate/import/user",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "tenantid",
+                "value": "{{tenantId}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/user_certificate/import/user",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "user_certificate",
+                "import",
+                "user"
+              ],
+              "variable": []
+            },
+            "description": "Handler: UserCertificateController.importUserDataForCertificate() — src/modules/user_certificate/user_certificate.contoller.ts:90\nVia front door: no (internal only). Program header: required.\nNo example payload is included; take payloads from code or approved samples. Response needs verification.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
