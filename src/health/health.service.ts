@@ -123,15 +123,17 @@ export class HealthService {
       };
     }
     const lastPublishFailed = status.lastPublish?.ok === false;
+    let kafkaStatus = 'connected';
+    if (!status.producerConnected) {
+      kafkaStatus = 'producer-not-connected';
+    } else if (lastPublishFailed) {
+      kafkaStatus = 'last-publish-failed';
+    }
     return {
       name: 'kafka',
       healthy: status.producerConnected && !lastPublishFailed,
       affectsReadiness: false,
-      status: !status.producerConnected
-        ? 'producer-not-connected'
-        : lastPublishFailed
-          ? 'last-publish-failed'
-          : 'connected',
+      status: kafkaStatus,
       producerConnected: status.producerConnected,
       lastPublish: status.lastPublish,
     };
